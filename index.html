@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de Trueque</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background-color: #1e1e1e;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        .amount {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #f3ba2f; /* Color similar a Binance */
+            margin: 10px 0;
+        }
+
+        .currency {
+            font-size: 1.2rem;
+            color: #848e9c;
+        }
+
+        .disclaimer {
+            background-color: #2b2b2b;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #eb4d4b;
+            margin: 20px 0;
+            text-align: left;
+            border-left: 4px solid #eb4d4b;
+        }
+
+        .signature-pad {
+            border: 2px dashed #444;
+            background: #000;
+            height: 120px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: crosshair;
+            position: relative;
+        }
+
+        #status {
+            font-weight: bold;
+            color: #2ecc71;
+            display: none;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #f3ba2f;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #dbab25;
+        }
+
+        .footer-note {
+            font-size: 0.75rem;
+            color: #555;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="currency">Monto del Intercambio</div>
+    <div class="amount">13.00 <span style="font-size: 1.5rem;">PEN</span></div>
+    
+    <p>¿Estás dispuesto a participar en este modelo de negocio de trueque?</p>
+
+    <div class="disclaimer">
+        <strong>ADVERTENCIA DE RIESGO:</strong><br>
+        Al aceptar, usted reconoce que los riesgos son probables. El responsable del trueque no se hace responsable de pérdidas una vez confirmada la operación.
+    </div>
+
+    <label style="font-size: 0.8rem; color: #848e9c;">Firma digital aquí:</label>
+    <div class="signature-pad" onclick="firmar()">
+        <span id="placeholder-text" style="color: #333;">Toque para firmar</span>
+        <canvas id="canvas" style="position: absolute; top:0; left:0; width:100%; height:100%;"></canvas>
+    </div>
+
+    <div id="status">✓ VERIFICADO</div>
+
+    <button onclick="procesar()">ACEPTAR Y ENVIAR</button>
+
+    <div class="footer-note">Operación segura vía cifrado de intercambio.</div>
+</div>
+
+<script>
+    function firmar() {
+        document.getElementById('placeholder-text').style.display = 'none';
+        document.getElementById('status').style.display = 'block';
+        document.getElementById('canvas').style.backgroundColor = "rgba(46, 204, 113, 0.1)";
+    }
+
+    function procesar() {
+        alert("Acuerdo confirmado. Redirigiendo para finalizar el trueque.");
+        // Aquí podrías poner el link a tu WhatsApp
+        // window.location.href = "https://wa.me/tu_numero";
+    }
+</script>
+
+</body>
+</html>
